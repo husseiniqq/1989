@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="١٩٨٩ بإشراف الشيف رشيد — تجربة طعام عراقية عصرية بلمسة فاخرة. زيونة والحارثية، بغداد." />
+<meta name="theme-color" content="#1d1c1a" />
+<title>1989 — by Chef Rasheed</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
+  rel="stylesheet"
+/>
+
+<style>
+  :root{
+    --bg:#1d1c1a;
+    --bg-soft:#242220;
+    --bg-card:#29261f;
+    --gold:#c8a063;
+    --gold-line:rgba(200,160,99,.22);
+    --bronze:#8c6d3f;
+    --cream:#f3ead9;
+    --cream-dim:rgba(243,234,217,.64);
+    --cream-faint:rgba(243,234,217,.4);
+    --maroon:#6e2f28;
+    --container:1180px;
+    --header-h:84px;
+    --ease:cubic-bezier(.22,.7,.2,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Tajawal',sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3,p{margin:0;}
+
+  .skip-link{
+    position:absolute; right:-999px; top:0; background:var(--gold); color:var(--bg);
+    padding:.6rem 1rem; z-index:200; font-weight:700;
+  }
+  .skip-link:focus{right:1rem; top:1rem;}
+
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  .container{
+    max-width:var(--container);
+    margin-inline:auto;
+    padding-inline:clamp(1.25rem,5vw,3rem);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    padding:.95rem 2.1rem;
+    font-family:'Tajawal',sans-serif; font-weight:700; font-size:.95rem;
+    border:1px solid var(--gold);
+    cursor:pointer;
+    transition:background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--gold); color:var(--bg); }
+  .btn-primary:hover{ background:#dab47e; }
+  .btn-outline{ background:transparent; color:var(--cream); }
+  .btn-outline:hover{ border-color:var(--cream); background:rgba(243,234,217,.06); }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.is-visible{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ transition:none; opacity:1; transform:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- Eyebrow brand mark (recurring "89" signature) ---------- */
+  .eyebrow-mark{
+    display:inline-flex; align-items:center; gap:.7rem;
+    margin-bottom:1.1rem;
+  }
+  .eyebrow-mark .num{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+    font-size:.95rem; color:var(--gold);
+    flex-shrink:0;
+  }
+  .eyebrow-mark .label{
+    font-size:.78rem; letter-spacing:.18em; color:var(--gold);
+    text-transform:uppercase; font-weight:700;
+  }
+  .eyebrow-mark .rule{ width:46px; height:1px; background:var(--gold-line); }
+
+  .section-title{
+    font-family:'Aref Ruqaa',serif; font-weight:700;
+    font-size:clamp(1.9rem,3.4vw,2.7rem);
+    color:var(--cream);
+    margin-bottom:1rem;
+  }
+  .section-desc{ color:var(--cream-dim); max-width:560px; font-weight:300; }
+
+  .section{ padding-block:clamp(4.5rem,9vw,7.5rem); scroll-margin-top:var(--header-h); }
+  .section-soft{ background:var(--bg-soft); }
+
+  .ornament-divider{
+    height:1px; width:100%;
+    background:repeating-linear-gradient(90deg, var(--gold-line) 0 10px, transparent 10px 22px);
+  }
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:fixed; inset-inline:0; top:0; z-index:100;
+    height:var(--header-h);
+    display:flex; align-items:center;
+    background:transparent;
+    border-bottom:1px solid transparent;
+    transition:background .4s var(--ease), border-color .4s var(--ease);
+  }
+  .site-header.scrolled{
+    background:rgba(29,28,26,.92);
+    backdrop-filter:blur(8px);
+    border-bottom-color:var(--gold-line);
+  }
+  .nav-wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    width:100%;
+  }
+  .brand{ display:flex; align-items:center; gap:.7rem; }
+  .brand-mark{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--bg); border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700;
+    color:var(--gold); font-size:1.05rem;
+  }
+  .brand-text{ font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:1.4rem; color:var(--cream); }
+
+  .nav-links{ display:flex; align-items:center; gap:2.1rem; }
+  .nav-links a{
+    font-size:.92rem; font-weight:500; color:var(--cream-dim);
+    transition:color .25s;
+    position:relative;
+  }
+  .nav-links a:hover{ color:var(--gold); }
+  .nav-cta{ padding:.65rem 1.5rem; font-size:.85rem; }
+
+  .nav-toggle{
+    display:none; background:none; border:none; cursor:pointer;
+    width:42px; height:42px; align-items:center; justify-content:center;
+    color:var(--cream);
+  }
+  .nav-toggle svg{ width:24px; height:24px; }
+
+  .mobile-nav{
+    position:fixed; inset:0; background:var(--bg); z-index:99;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:2.1rem;
+    opacity:0; visibility:hidden; transform:translateY(-12px);
+    transition:opacity .35s var(--ease), visibility .35s, transform .35s var(--ease);
+  }
+  .mobile-nav.open{ opacity:1; visibility:visible; transform:none; }
+  .mobile-nav a{ font-family:'Aref Ruqaa',serif; font-size:1.6rem; color:var(--cream); }
+  .mobile-nav a:hover{ color:var(--gold); }
+
+  @media (max-width:880px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:flex; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; overflow:hidden;
+    padding-top:var(--header-h);
+  }
+  .hero-ghost{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700;
+    font-size:clamp(9rem,42vw,32rem);
+    color:var(--gold); opacity:.06;
+    pointer-events:none; user-select:none;
+    line-height:1;
+  }
+  .hero-inner{ position:relative; z-index:1; max-width:760px; padding-inline:1.5rem; }
+  .hero-eyebrow{
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    letter-spacing:.22em; text-transform:uppercase;
+    font-size:.85rem; color:var(--gold);
+    margin-bottom:1.4rem;
+  }
+  .hero-title{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+    font-size:clamp(4.4rem,13vw,8.4rem);
+    color:var(--cream);
+    line-height:.95;
+  }
+  .hero-sub{
+    font-family:'Aref Ruqaa',serif; font-weight:700;
+    font-size:clamp(1.5rem,3.4vw,2.3rem);
+    color:var(--gold);
+    margin-top:.6rem;
+  }
+  .hero-tagline{
+    margin:1.6rem auto 0; max-width:480px;
+    color:var(--cream-dim); font-weight:300; font-size:1.05rem;
+  }
+  .hero-actions{ display:flex; gap:1rem; justify-content:center; margin-top:2.4rem; flex-wrap:wrap; }
+
+  .scroll-cue{
+    position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:.5rem;
+    color:var(--cream-faint); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    animation:cueBob 2.6s ease-in-out infinite;
+  }
+  @keyframes cueBob{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,8px); } }
+  @media (prefers-reduced-motion: reduce){ .scroll-cue{ animation:none; } }
+
+  /* ---------- Story ---------- */
+  .story{
+    display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(2rem,5vw,4.5rem);
+    align-items:center;
+  }
+  .story-visual{
+    aspect-ratio:4/5; background:var(--bg-card);
+    border:1px solid var(--gold-line);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .story-visual .wm{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700;
+    font-size:7rem; color:var(--gold); opacity:.18;
+  }
+  .story-visual::before, .story-visual::after{
+    content:""; position:absolute; width:34px; height:34px;
+    border:1px solid var(--gold);
+  }
+  .story-visual::before{ top:18px; right:18px; border-width:1px 1px 0 0; }
+  .story-visual::after{ bottom:18px; left:18px; border-width:0 0 1px 1px; }
+  .story-content p{ color:var(--cream-dim); font-weight:300; margin-top:1.1rem; }
+  .story-quote{
+    margin-top:1.6rem; padding-inline-start:1.2rem; border-inline-start:2px solid var(--gold);
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:var(--cream);
+  }
+  @media (max-width:880px){ .story{ grid-template-columns:1fr; } .story-visual{ aspect-ratio:16/9; } }
+
+  /* ---------- Chef ---------- */
+  .chef{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(2rem,5vw,4.5rem);
+    align-items:center;
+  }
+  .chef-portrait{ display:flex; flex-direction:column; align-items:center; gap:1rem; order:2; }
+  .chef-ring{
+    width:clamp(180px,28vw,260px); height:clamp(180px,28vw,260px); border-radius:50%;
+    border:1px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .chef-ring::before{
+    content:""; position:absolute; inset:14px; border:1px solid var(--gold-line); border-radius:50%;
+  }
+  .chef-ring .initial{
+    font-family:'Aref Ruqaa',serif; font-weight:700; font-size:4.4rem; color:var(--gold);
+  }
+  .chef-cap{ color:var(--cream-faint); font-size:.85rem; letter-spacing:.08em; }
+  .chef-content p{ color:var(--cream-dim); font-weight:300; margin-top:1rem; }
+  .chef-quote{
+    margin-top:1.5rem; font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:1.3rem; color:var(--gold);
+  }
+  @media (max-width:880px){
+    .chef{ grid-template-columns:1fr; }
+    .chef-portrait{ order:-1; }
+  }
+
+  /* ---------- Menu (tabbed categories) ---------- */
+  .menu-tabs{
+    display:flex; gap:.6rem; margin-top:2.8rem; padding-bottom:.6rem;
+    overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .menu-tabs::-webkit-scrollbar{ display:none; }
+  .menu-tab{
+    flex-shrink:0; padding:.65rem 1.4rem; font-size:.88rem; font-weight:700;
+    background:transparent; border:1px solid var(--gold-line); color:var(--cream-dim);
+    cursor:pointer; transition:border-color .25s, color .25s, background .25s;
+    font-family:'Tajawal',sans-serif;
+  }
+  .menu-tab:hover{ border-color:var(--gold); color:var(--cream); }
+  .menu-tab.active{ background:var(--gold); border-color:var(--gold); color:var(--bg); }
+
+  .menu-panel{ display:none; margin-top:2rem; }
+  .menu-panel.active{ display:block; }
+
+  .menu-list{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:0 2.4rem;
+  }
+  .menu-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+    padding-block:1rem; border-top:1px solid var(--gold-line);
+  }
+  .menu-list .menu-row:nth-child(1),
+  .menu-list .menu-row:nth-child(2){ border-top:none; }
+  .menu-row-name{ font-weight:700; font-size:1rem; }
+  .menu-row-price{ font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); white-space:nowrap; font-size:1.05rem; }
+  .menu-note{
+    margin-top:1.8rem; padding-top:1.4rem; border-top:1px dashed var(--gold-line);
+    color:var(--cream-faint); font-size:.85rem; font-weight:300; text-align:center;
+  }
+  @media (max-width:700px){ .menu-list{ grid-template-columns:1fr; } .menu-list .menu-row:nth-child(2){ border-top:1px solid var(--gold-line); } }
+
+  /* ---------- Locations ---------- */
+  .locations-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; margin-top:3rem; }
+  .location-card{
+    border:1px solid var(--gold-line); padding:2.4rem; background:var(--bg-card);
+  }
+  .location-name{ font-family:'Aref Ruqaa',serif; font-size:1.4rem; margin-bottom:1.2rem; color:var(--gold); }
+  .location-meta{ display:flex; gap:.7rem; align-items:flex-start; color:var(--cream-dim); font-weight:300; margin-bottom:.8rem; font-size:.95rem; }
+  .location-meta svg{ width:18px; height:18px; flex-shrink:0; margin-top:.2rem; color:var(--gold); }
+  .location-actions{ display:flex; gap:.8rem; margin-top:1.4rem; }
+  .location-actions .btn{ flex:1; padding:.75rem 1rem; font-size:.85rem; }
+  .location-map-btn{ margin-top:1rem; width:100%; text-align:center; }
+  @media (max-width:880px){ .locations-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Contact ---------- */
+  .contact-inner{ text-align:center; max-width:640px; margin-inline:auto; }
+  .contact-methods{ display:flex; justify-content:center; gap:1.4rem; margin-top:2.6rem; flex-wrap:wrap; }
+  .contact-method{
+    display:flex; flex-direction:column; align-items:center; gap:.7rem;
+    border:1px solid var(--gold-line); padding:1.6rem 2.1rem; min-width:160px;
+    transition:border-color .3s, transform .3s;
+  }
+  .contact-method:hover{ border-color:var(--gold); transform:translateY(-3px); }
+  .contact-method svg{ width:26px; height:26px; color:var(--gold); }
+  .contact-method .m-label{ font-weight:700; font-size:.9rem; }
+  .contact-method .m-value{ color:var(--cream-faint); font-size:.82rem; }
+  .contact-method-actions{ display:flex; gap:.9rem; margin-top:.5rem; }
+  .contact-method-actions a{ font-size:.78rem; font-weight:700; color:var(--gold); text-decoration:underline; text-decoration-color:var(--gold-line); }
+  .contact-method-actions a:hover{ text-decoration-color:var(--gold); }
+  .contact-hours{ margin-top:2.4rem; color:var(--cream-faint); font-size:.9rem; }
+
+  /* ---------- Footer ---------- */
+  .site-footer{ border-top:1px solid var(--gold-line); padding-block:3rem; }
+  .footer-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:2rem; flex-wrap:wrap; }
+  .footer-links{ display:flex; gap:1.6rem; flex-wrap:wrap; }
+  .footer-links a{ color:var(--cream-dim); font-size:.9rem; }
+  .footer-links a:hover{ color:var(--gold); }
+  .footer-bottom{
+    margin-top:2.4rem; padding-top:1.6rem; border-top:1px solid var(--gold-line);
+    display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    color:var(--cream-faint); font-size:.8rem;
+  }
+</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">تجاوز إلى المحتوى</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-mark">89</span>
+        <span class="brand-text">1989</span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#story">قصتنا</a>
+        <a href="#chef">الشيف رشيد</a>
+        <a href="#menu">القائمة</a>
+        <a href="#locations">فروعنا</a>
+        <a href="#contact" class="btn btn-outline nav-cta">احجز طاولة</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="التنقل للجوال">
+    <a href="#story" data-close>قصتنا</a>
+    <a href="#chef" data-close>الشيف رشيد</a>
+    <a href="#menu" data-close>القائمة</a>
+    <a href="#locations" data-close>فروعنا</a>
+    <a href="#contact" data-close>تواصل معنا</a>
+  </nav>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-ghost" aria-hidden="true">89</div>
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Baghdad — Zayouna &amp; Al-Harthiya</p>
+        <h1 class="hero-title">1989</h1>
+        <p class="hero-sub">بإشراف الشيف رشيد</p>
+        <p class="hero-tagline">تجربة طعام عراقية عصرية تُعيد تقديم نكهات الشارع البغدادي — من البرغر إلى اللفّات — بحرفية وبلمسة فاخرة.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">احجز طاولتك</a>
+          <a href="#menu" class="btn btn-outline">استكشف القائمة</a>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span>مرر للأسفل</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section" id="story">
+      <div class="container story reveal">
+        <div class="story-visual" aria-hidden="true">
+          <span class="wm">89</span>
+        </div>
+        <div class="story-content">
+          <div class="eyebrow-mark"><span class="num">89</span><span class="label">قصتنا</span><span class="rule"></span></div>
+          <h2 class="section-title">نكهة لا تُنسى، منذ عام مفصلي في بغداد</h2>
+          <p>وُلدت فكرة "1989" من رغبة بإعادة تقديم نكهات الشارع البغدادي — من البرغر إلى اللفّة — بحرفية عصرية، دون أن تفقد الأطباق دفء المنزل الذي خرجت منه.</p>
+          <p>كل صنف في "1989"، من البرغر إلى التاجينة، هو محاولة لرواية قصة بغدادية بنكهة جديدة ولمسة فاخرة.</p>
+          <p class="story-quote">"المطبخ العراقي لا يحتاج إلى تجديد، بل إلى من يُنصت إليه جيدًا."</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="ornament-divider"></div></div>
+
+    <!-- Chef -->
+    <section class="section section-soft" id="chef">
+      <div class="container chef reveal">
+        <div class="chef-content">
+          <div class="eyebrow-mark"><span class="num">89</span><span class="label">الشيف التنفيذي</span><span class="rule"></span></div>
+          <h2 class="section-title">الشيف رشيد</h2>
+          <p class="chef-quote">"أطبخ كما تعلّمت من جدتي، وأقدّم كما تعلّمت من العالم."</p>
+          <p>بخبرة تجمع بين تقاليد المطبخ البغدادي وروح المطاعم العصرية السريعة، يقود الشيف رشيد فريق "1989" بفلسفة واحدة: احترام المكوّن المحلي، وتقديمه بحرفية وعناية فائقتين.</p>
+          <p>يؤمن الشيف رشيد بأن أطباق الشارع العراقي — من البرغر إلى اللفّة — تحمل عمقًا كافيًا لتُقدَّم بهوية بصرية وتجربة فاخرة، دون أن تتنازل عن طابعها الأصيل.</p>
+        </div>
+        <div class="chef-portrait">
+          <div class="chef-ring"><span class="initial">ر</span></div>
+          <span class="chef-cap">الشيف التنفيذي &amp; المؤسس</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section" id="menu">
+      <div class="container reveal">
+        <div class="eyebrow-mark"><span class="num">89</span><span class="label">قائمتنا</span><span class="rule"></span></div>
+        <h2 class="section-title">قائمة منتقاة بعناية</h2>
+        <p class="section-desc">أصنافنا الكاملة بالأسعار — اختر التصنيف لتصفّح القائمة.</p>
+
+        <div class="menu-tabs" role="tablist" aria-label="تصنيفات القائمة">
+          <button class="menu-tab active" data-tab="riwag">ريوگ</button>
+          <button class="menu-tab" data-tab="burger">البرجر</button>
+          <button class="menu-tab" data-tab="wraps">لفات</button>
+          <button class="menu-tab" data-tab="tagine">تاجينة</button>
+          <button class="menu-tab" data-tab="wings">اجنحة</button>
+          <button class="menu-tab" data-tab="salads">السلطات</button>
+          <button class="menu-tab" data-tab="thareed">ثريد بركر</button>
+          <button class="menu-tab" data-tab="sweets">الحلو</button>
+        </div>
+
+        <div class="menu-panel active" data-panel="riwag">
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row-name">مخلمة</span><span class="menu-row-price">5,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كباب طاوة</span><span class="menu-row-price">4,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">ساندويتش لبنة</span><span class="menu-row-price">4,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">سميط بالجبن</span><span class="menu-row-price">4,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">ساندويتش دايت</span><span class="menu-row-price">5,000 IQD</span></div>
+          </div>
+          <p class="menu-note">جميع الأصناف تُقدَّم مع چاي مجاني غير محدود</p>
+        </div>
+
+        <div class="menu-panel" data-panel="burger">
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row-name">بركر لاجعة</span><span class="menu-row-price">7,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">بركر ٨٩</span><span class="menu-row-price">7,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">بركر بغداد</span><span class="menu-row-price">7,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كفتة الاغا</span><span class="menu-row-price">7,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كرسبي ٨٩</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كرسبي ١\1</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كرسبي BBQ</span><span class="menu-row-price">6,500 IQD</span></div>
+          </div>
+        </div>
+
+        <div class="menu-panel" data-panel="wraps">
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row-name">لفة عروك</span><span class="menu-row-price">5,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كبة اهلنا</span><span class="menu-row-price">5,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">دوبامين</span><span class="menu-row-price">7,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كهرمانة</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">لفة كرانشي</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">لفة دجاج</span><span class="menu-row-price">6,000 IQD</span></div>
+          </div>
+          <p class="menu-note">أضيفوا 2,000 IQD لتحويلها إلى وجبة كاملة مع بيبسي وفرايز</p>
+        </div>
+
+        <div class="menu-panel" data-panel="tagine">
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row-name">تاجينة BQQ</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">تاجينة اعشاب</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">بتيتة كرانشي</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">تاجينة دجاج</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">بتيتة لحم بالجبن</span><span class="menu-row-price">7,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">بتيتة بالجبن</span><span class="menu-row-price">6,500 IQD</span></div>
+          </div>
+        </div>
+
+        <div class="menu-panel" data-panel="wings">
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row-name">اجنحة نومي بصرة</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">اجنحة BBQ</span><span class="menu-row-price">6,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">اجنحة سبايسي</span><span class="menu-row-price">6,500 IQD</span></div>
+          </div>
+        </div>
+
+        <div class="menu-panel" data-panel="salads">
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row-name">سلطة سيزر</span><span class="menu-row-price">6,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">سلطة حامض حلو</span><span class="menu-row-price">5,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">سلطة نسيم</span><span class="menu-row-price">5,500 IQD</span></div>
+          </div>
+        </div>
+
+        <div class="menu-panel" data-panel="thareed">
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row-name">ثريد بركر سبايسي</span><span class="menu-row-price">8,000 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">ثريد بركر بالفطر</span><span class="menu-row-price">8,000 IQD</span></div>
+          </div>
+        </div>
+
+        <div class="menu-panel" data-panel="sweets">
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row-name">برحية كيك</span><span class="menu-row-price">3,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كليجة سكرمبل كيك</span><span class="menu-row-price">3,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">كيكة الورد</span><span class="menu-row-price">3,500 IQD</span></div>
+            <div class="menu-row"><span class="menu-row-name">بسبوسة</span><span class="menu-row-price">3,500 IQD</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locations -->
+    <section class="section section-soft" id="locations">
+      <div class="container reveal">
+        <div class="eyebrow-mark"><span class="num">89</span><span class="label">فروعنا</span><span class="rule"></span></div>
+        <h2 class="section-title">فروعنا في بغداد</h2>
+        <p class="section-desc">نستقبلكم في فرعَين، بأجواء وتصميم يحملان روح "1989" نفسها.</p>
+
+        <div class="locations-grid">
+          <div class="location-card">
+            <h3 class="location-name">فرع زيونة</h3>
+            <div class="location-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <span>شارع الربيعي، مجاور ياسر وعمر — عمارة M7</span>
+            </div>
+            <div class="location-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 2-2z"/></svg>
+              <span>0784 944 7700 — 0774 944 7700</span>
+            </div>
+            <div class="location-actions">
+              <a href="tel:+9647849447700" class="btn btn-outline">اتصال</a>
+              <a href="https://wa.me/9647849447700" class="btn btn-outline">واتساب</a>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%D8%B2%D9%8A%D9%88%D9%86%D8%A9%20%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%D9%8A%20%D9%85%D8%AC%D8%A7%D9%88%D8%B1%20%D9%8A%D8%A7%D8%B3%D8%B1%20%D9%88%D8%B9%D9%85%D8%B1%20%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20M7" class="btn btn-primary location-map-btn">افتح الموقع على الخريطة</a>
+          </div>
+
+          <div class="location-card">
+            <h3 class="location-name">فرع الحارثية</h3>
+            <div class="location-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <span>شارع الكندي، مقابل مطعم عارف</span>
+            </div>
+            <div class="location-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 2-2z"/></svg>
+              <span>0771 111 8050 — 0781 111 8050</span>
+            </div>
+            <div class="location-actions">
+              <a href="tel:+9647711118050" class="btn btn-outline">اتصال</a>
+              <a href="https://wa.me/9647711118050" class="btn btn-outline">واتساب</a>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A7%D9%84%D8%AD%D8%A7%D8%B1%D8%AB%D9%8A%D8%A9%20%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D9%83%D9%86%D8%AF%D9%8A%20%D9%85%D9%82%D8%A7%D8%A8%D9%84%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%B9%D8%A7%D8%B1%D9%81" class="btn btn-primary location-map-btn">افتح الموقع على الخريطة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container contact-inner reveal">
+        <div class="eyebrow-mark" style="justify-content:center;"><span class="num">89</span><span class="label">الحجز والتواصل</span><span class="rule"></span></div>
+        <h2 class="section-title">نتشرّف بحجزكم</h2>
+        <p class="section-desc" style="margin-inline:auto;">لحجز طاولة أو الاستفسار عن المناسبات الخاصة، تواصلوا معنا عبر:</p>
+
+        <div class="contact-methods">
+          <div class="contact-method contact-method-branch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span class="m-label">فرع زيونة</span>
+            <span class="m-value">0784 944 7700</span>
+            <div class="contact-method-actions">
+              <a href="tel:+9647849447700">اتصال</a>
+              <a href="https://wa.me/9647849447700">واتساب</a>
+            </div>
+          </div>
+          <div class="contact-method contact-method-branch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span class="m-label">فرع الحارثية</span>
+            <span class="m-value">0771 111 8050</span>
+            <div class="contact-method-actions">
+              <a href="tel:+9647711118050">اتصال</a>
+              <a href="https://wa.me/9647711118050">واتساب</a>
+            </div>
+          </div>
+          <a href="https://instagram.com/" class="contact-method">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.5" cy="7.5" r=".6" fill="currentColor"/></svg>
+            <span class="m-label">إنستغرام</span>
+            <span class="m-value">[@المعرّف]</span>
+          </a>
+        </div>
+
+        <p class="contact-hours">للحجوزات الجماعية أو المناسبات الخاصة، تواصلوا مباشرة مع فرعكم الأقرب.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="brand">
+          <span class="brand-mark">89</span>
+          <span class="brand-text">1989</span>
+        </a>
+        <nav class="footer-links" aria-label="روابط الموقع">
+          <a href="#story">قصتنا</a>
+          <a href="#chef">الشيف رشيد</a>
+          <a href="#menu">القائمة</a>
+          <a href="#locations">فروعنا</a>
+          <a href="#contact">تواصل معنا</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 1989 — by Chef Rasheed. جميع الحقوق محفوظة.</span>
+        <span>زيونة · الحارثية — بغداد</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header background on scroll
+    const header = document.getElementById('siteHeader');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    function closeMobileNav(){
+      mobileNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    navToggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    mobileNav.querySelectorAll('a[data-close]').forEach(a => a.addEventListener('click', closeMobileNav));
+
+    // Menu category tabs
+    const menuTabs = document.querySelectorAll('.menu-tab');
+    const menuPanels = document.querySelectorAll('.menu-panel');
+    menuTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        menuTabs.forEach(t => t.classList.toggle('active', t === tab));
+        menuPanels.forEach(p => p.classList.toggle('active', p.getAttribute('data-panel') === target));
+      });
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>
